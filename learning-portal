@@ -1,0 +1,277 @@
+// ==================== CONFIGURATION ====================
+const CONFIG = {
+    siteUrl: "https://mtuaero.sharepoint.com/teams/TrainingandDevelopment",
+    listName: "Courses",
+    placeholderImage: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=300&fit=crop"
+};
+
+// ==================== ICONS ====================
+const ICONS = {
+    clock: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+    monitor: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>',
+    users: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    bookmark: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>',
+    bookmarkFilled: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>',
+    inbox: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>'
+};
+
+// ==================== STATE ====================
+let allCourses = [];
+let bookmarkedCourses = JSON.parse(localStorage.getItem('bookmarkedCourses') || '[]');
+
+// ==================== INITIALIZATION ====================
+document.addEventListener('DOMContentLoaded', function() {
+    loadUserInfo();
+    loadCourses();
+    
+    const searchInput = document.getElementById('searchInput');
+    if (searchInput) {
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') performSearch();
+        });
+    }
+});
+
+// ==================== LOAD USER INFO ====================
+async function loadUserInfo() {
+    try {
+        const response = await fetch(`${CONFIG.siteUrl}/_api/web/currentuser`, {
+            headers: { 'Accept': 'application/json;odata=verbose' },
+            credentials: 'include'
+        });
+        
+        if (response.ok) {
+            const data = await response.json();
+            const fullName = data.d.Title;
+            const firstName = fullName.split(' ')[0];
+            const initials = fullName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+            
+            const userNameEl = document.getElementById('userName');
+            const heroUserNameEl = document.getElementById('heroUserName');
+            const userAvatarEl = document.getElementById('userAvatar');
+            
+            if (userNameEl) userNameEl.textContent = fullName;
+            if (heroUserNameEl) heroUserNameEl.textContent = firstName;
+            if (userAvatarEl) userAvatarEl.textContent = initials;
+        }
+    } catch (error) {
+        console.log('Could not load user info:', error);
+        const userNameEl = document.getElementById('userName');
+        const heroUserNameEl = document.getElementById('heroUserName');
+        const userAvatarEl = document.getElementById('userAvatar');
+        
+        if (userNameEl) userNameEl.textContent = 'User';
+        if (heroUserNameEl) heroUserNameEl.textContent = 'there';
+        if (userAvatarEl) userAvatarEl.textContent = 'U';
+    }
+}
+
+// ==================== LOAD COURSES ====================
+async function loadCourses() {
+    try {
+        const endpoint = `${CONFIG.siteUrl}/_api/web/lists/getbytitle('${CONFIG.listName}')/items?$select=*&$top=500`;
+        
+        const response = await fetch(endpoint, {
+            method: 'GET',
+            headers: {
+                'Accept': 'application/json;odata=verbose',
+                'Content-Type': 'application/json;odata=verbose'
+            },
+            credentials: 'include'
+        });
+        
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+        
+        const data = await response.json();
+        
+        allCourses = data.d.results.map(item => ({
+            id: item.Id,
+            title: item.Title || 'Untitled Course',
+            provider: item.Provider || 'Unknown Provider',
+            category: item.Category || 'General',
+            duration: item.Duration || 'TBD',
+            format: item.Format || 'Virtual',
+            price: item.Price || 0,
+            description: item.Description || 'No description available.',
+            image: item.ImageURL || CONFIG.placeholderImage,
+            url: item.CourseURL ? (item.CourseURL.Url || item.CourseURL) : '#',
+            featured: item.Featured || false
+        }));
+        
+        renderCourses(allCourses);
+        updateStats(allCourses);
+        
+    } catch (error) {
+        console.error('Error loading courses:', error);
+        showError('featuredCourses', error.message);
+        showError('allCourses', error.message);
+    }
+}
+
+// ==================== RENDERING ====================
+function renderCourses(courses) {
+    const featuredCourses = courses.filter(c => c.featured);
+    const otherCourses = courses.filter(c => !c.featured);
+    
+    const featuredContainer = document.getElementById('featuredCourses');
+    const allContainer = document.getElementById('allCourses');
+    
+    if (featuredContainer) {
+        if (featuredCourses.length > 0) {
+            featuredContainer.innerHTML = featuredCourses.map(course => createCourseCard(course)).join('');
+        } else {
+            featuredContainer.innerHTML = createEmptyState('No featured courses yet', 'Mark courses as Featured in the SharePoint list to show them here.');
+        }
+    }
+    
+    if (allContainer) {
+        if (otherCourses.length > 0) {
+            allContainer.innerHTML = otherCourses.map(course => createCourseCard(course)).join('');
+        } else if (courses.length === 0) {
+            allContainer.innerHTML = createEmptyState('No courses found', 'Add courses to your SharePoint list to see them here.');
+        } else {
+            allContainer.innerHTML = createEmptyState('All courses are featured', 'Non-featured courses will appear here.');
+        }
+    }
+}
+
+function createCourseCard(course) {
+    const isBookmarked = bookmarkedCourses.includes(course.title);
+    const priceDisplay = course.price > 0 ? `$${course.price.toLocaleString()}` : 'Free';
+    const priceClass = course.price > 0 ? '' : 'free';
+    const categoryClass = getCategoryClass(course.category);
+    const formatIcon = course.format === 'In-Person' ? ICONS.users : ICONS.monitor;
+    
+    return `
+        <a href="${course.url}" class="course-card" target="_blank" rel="noopener">
+            <div class="course-image-container">
+                <img src="${course.image}" alt="${course.title}" class="course-image" onerror="this.src='${CONFIG.placeholderImage}'">
+                <button class="course-bookmark ${isBookmarked ? 'active' : ''}" onclick="toggleBookmark(event, '${course.title.replace(/'/g, "\\'")}')">
+                    ${isBookmarked ? ICONS.bookmarkFilled : ICONS.bookmark}
+                </button>
+                <span class="course-category ${categoryClass}">${course.category}</span>
+            </div>
+            <div class="course-content">
+                <div class="course-provider">${course.provider}</div>
+                <h3 class="course-title">${course.title}</h3>
+                <p class="course-description">${course.description}</p>
+                <div class="course-meta">
+                    <span class="course-meta-item">
+                        ${ICONS.clock}
+                        ${course.duration}
+                    </span>
+                    <span class="course-meta-item">
+                        ${formatIcon}
+                        ${course.format}
+                    </span>
+                </div>
+                <div class="course-footer">
+                    <div class="course-price ${priceClass}">${priceDisplay}</div>
+                </div>
+            </div>
+        </a>
+    `;
+}
+
+function getCategoryClass(category) {
+    const cat = (category || '').toLowerCase();
+    if (cat.includes('leadership')) return 'category-leadership';
+    if (cat.includes('technical')) return 'category-technical';
+    if (cat.includes('compliance')) return 'category-compliance';
+    if (cat.includes('soft')) return 'category-soft-skills';
+    if (cat.includes('industry')) return 'category-industry';
+    return 'category-technical';
+}
+
+function createEmptyState(title, message) {
+    return `
+        <div class="empty-state">
+            ${ICONS.inbox}
+            <h3>${title}</h3>
+            <p>${message}</p>
+        </div>
+    `;
+}
+
+function showError(containerId, errorMessage) {
+    const container = document.getElementById(containerId);
+    if (container) {
+        container.innerHTML = `
+            <div class="error-container">
+                <h3>Unable to load courses</h3>
+                <p>Error: ${errorMessage}</p>
+                <p style="margin-top: 12px;">Make sure the "Courses" list exists and you have access to it.</p>
+            </div>
+        `;
+    }
+}
+
+function updateStats(courses) {
+    const providers = [...new Set(courses.map(c => c.provider))];
+    const categories = [...new Set(courses.map(c => c.category))];
+    const formats = [...new Set(courses.map(c => c.format))];
+    
+    const statCoursesEl = document.getElementById('statCourses');
+    const statProvidersEl = document.getElementById('statProviders');
+    const statCategoriesEl = document.getElementById('statCategories');
+    const statFormatsEl = document.getElementById('statFormats');
+    
+    if (statCoursesEl) statCoursesEl.textContent = courses.length;
+    if (statProvidersEl) statProvidersEl.textContent = providers.length;
+    if (statCategoriesEl) statCategoriesEl.textContent = categories.length;
+    if (statFormatsEl) statFormatsEl.textContent = formats.length;
+}
+
+// ==================== INTERACTIONS ====================
+function toggleBookmark(event, courseTitle) {
+    event.preventDefault();
+    event.stopPropagation();
+    
+    if (bookmarkedCourses.includes(courseTitle)) {
+        bookmarkedCourses = bookmarkedCourses.filter(t => t !== courseTitle);
+    } else {
+        bookmarkedCourses.push(courseTitle);
+    }
+    
+    localStorage.setItem('bookmarkedCourses', JSON.stringify(bookmarkedCourses));
+    renderCourses(allCourses);
+}
+
+function performSearch() {
+    const searchInput = document.getElementById('searchInput');
+    const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+    
+    if (!query) {
+        renderCourses(allCourses);
+        return;
+    }
+    
+    const filtered = allCourses.filter(course => 
+        course.title.toLowerCase().includes(query) ||
+        course.provider.toLowerCase().includes(query) ||
+        course.category.toLowerCase().includes(query) ||
+        course.description.toLowerCase().includes(query)
+    );
+    
+    renderCourses(filtered);
+}
+
+function filterByCategory(category) {
+    const filtered = allCourses.filter(course => 
+        course.category.toLowerCase().includes(category.toLowerCase())
+    );
+    
+    renderCourses(filtered);
+    const searchInput = document.getElementById('searchInput');
+    if (searchInput) searchInput.value = category;
+}
+
+function showAllCourses() {
+    const searchInput = document.getElementById('searchInput');
+    if (searchInput) searchInput.value = '';
+    renderCourses(allCourses);
+    const allCoursesSection = document.getElementById('allCourses');
+    if (allCoursesSection) allCoursesSection.scrollIntoView({ behavior: 'smooth' });
+}
