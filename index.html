@@ -1,859 +1,1501 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Learning Portal</title>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            --primary-blue: #4F6BF6;
-            --primary-blue-dark: #3B4FD4;
-            --accent-coral: #F26B5B;
-            --accent-coral-dark: #E05545;
-            --gradient-start: #4F6BF6;
-            --gradient-end: #6F3AFA;
-            --text-dark: #1A1F36;
-            --text-muted: #6B7280;
-            --text-light: #9CA3AF;
-            --bg-white: #FFFFFF;
-            --bg-light: #F8FAFC;
-            --border-light: #E5E7EB;
-            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
-            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
-            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
-            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
-            --radius-sm: 6px;
-            --radius-md: 10px;
-            --radius-lg: 16px;
-            --radius-xl: 24px;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg-light);
-            color: var(--text-dark);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* ==================== NAVIGATION ==================== */
-        .nav-container {
-            background: var(--bg-white);
-            border-bottom: 1px solid var(--border-light);
-            padding: 0 32px;
-        }
-
-        .nav-inner {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 64px;
-        }
-
-        .nav-logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-weight: 700;
-            font-size: 18px;
-            color: var(--text-dark);
-            text-decoration: none;
-        }
-
-        .nav-logo-icon {
-            width: 40px;
-            height: 40px;
-            background: var(--primary-blue);
-            border-radius: var(--radius-md);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-        }
-
-        .nav-logo-icon svg {
-            width: 22px;
-            height: 22px;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .nav-link {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 16px;
-            border-radius: var(--radius-lg);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--text-muted);
-            transition: all 0.2s ease;
-        }
-
-        .nav-link:hover {
-            background: var(--bg-light);
-            color: var(--text-dark);
-        }
-
-        .nav-link.active {
-            background: rgba(79, 107, 246, 0.1);
-            color: var(--primary-blue);
-        }
-
-        .nav-link svg {
-            width: 18px;
-            height: 18px;
-        }
-
-        .nav-user {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 6px 12px 6px 6px;
-            border-radius: var(--radius-lg);
-            cursor: pointer;
-            transition: background 0.2s ease;
-        }
-
-        .nav-user:hover {
-            background: var(--bg-light);
-        }
-
-        .nav-user-avatar {
-            width: 32px;
-            height: 32px;
-            background: linear-gradient(135deg, var(--primary-blue), var(--gradient-end));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        .nav-user-name {
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--text-dark);
-        }
-
-        /* ==================== HERO SECTION ==================== */
-        .hero {
-            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
-            padding: 60px 32px 80px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -20%;
-            width: 80%;
-            height: 200%;
-            background: radial-gradient(ellipse at center, rgba(255,255,255,0.1) 0%, transparent 70%);
-            pointer-events: none;
-        }
-
-        .hero-inner {
-            max-width: 1400px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(10px);
-            padding: 8px 14px;
-            border-radius: var(--radius-lg);
-            font-size: 13px;
-            font-weight: 500;
-            color: white;
-            margin-bottom: 20px;
-        }
-
-        .hero-badge svg {
-            width: 14px;
-            height: 14px;
-        }
-
-        .hero-title {
-            font-size: clamp(32px, 5vw, 48px);
-            font-weight: 800;
-            color: white;
-            margin-bottom: 16px;
-            line-height: 1.2;
-        }
-
-        .hero-title span {
-            color: var(--accent-coral);
-        }
-
-        .hero-subtitle {
-            font-size: 17px;
-            color: rgba(255, 255, 255, 0.85);
-            max-width: 600px;
-            margin-bottom: 32px;
-            line-height: 1.7;
-        }
-
-        .hero-search {
-            display: flex;
-            gap: 12px;
-            max-width: 560px;
-            margin-bottom: 20px;
-        }
-
-        .hero-search-input {
-            flex: 1;
-            background: white;
-            border: none;
-            border-radius: var(--radius-md);
-            padding: 14px 20px;
-            font-size: 15px;
-            font-family: inherit;
-            box-shadow: var(--shadow-lg);
-        }
-
-        .hero-search-input::placeholder {
-            color: var(--text-light);
-        }
-
-        .hero-search-input:focus {
-            outline: none;
-            box-shadow: var(--shadow-lg), 0 0 0 3px rgba(255,255,255,0.3);
-        }
-
-        .hero-search-btn {
-            background: var(--accent-coral);
-            color: white;
-            border: none;
-            border-radius: var(--radius-md);
-            padding: 14px 28px;
-            font-size: 15px;
-            font-weight: 600;
-            font-family: inherit;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            box-shadow: var(--shadow-md);
-        }
-
-        .hero-search-btn:hover {
-            background: var(--accent-coral-dark);
-            transform: translateY(-1px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .hero-tags {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .hero-tags-label {
-            font-size: 14px;
-            color: rgba(255, 255, 255, 0.7);
-            font-weight: 500;
-        }
-
-        .hero-tag {
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(10px);
-            color: white;
-            padding: 6px 14px;
-            border-radius: var(--radius-lg);
-            font-size: 13px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .hero-tag:hover {
-            background: rgba(255, 255, 255, 0.25);
-        }
-
-        /* ==================== STATS BAR ==================== */
-        .stats-bar {
-            background: var(--bg-white);
-            padding: 32px;
-            border-bottom: 1px solid var(--border-light);
-        }
-
-        .stats-inner {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 32px;
-        }
-
-        .stat-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-
-        .stat-icon {
-            width: 48px;
-            height: 48px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary-blue);
-            margin-bottom: 12px;
-        }
-
-        .stat-icon svg {
-            width: 32px;
-            height: 32px;
-            stroke-width: 1.5;
-        }
-
-        .stat-number {
-            font-size: 32px;
-            font-weight: 800;
-            color: var(--primary-blue);
-            line-height: 1;
-            margin-bottom: 4px;
-        }
-
-        .stat-label {
-            font-size: 14px;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-
-        /* ==================== MAIN CONTENT ==================== */
-        .main-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 48px 32px;
-        }
-
-        /* ==================== SECTION HEADER ==================== */
-        .section-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 28px;
-        }
-
-        .section-header-left {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .section-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--primary-blue);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .section-badge svg {
-            width: 16px;
-            height: 16px;
-        }
-
-        .section-title {
-            font-size: 28px;
-            font-weight: 700;
-            color: var(--text-dark);
-        }
-
-        .section-browse-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 20px;
-            border: 1.5px solid var(--primary-blue);
-            border-radius: var(--radius-lg);
-            background: white;
-            color: var(--primary-blue);
-            font-size: 14px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.2s ease;
-            cursor: pointer;
-        }
-
-        .section-browse-btn:hover {
-            background: var(--primary-blue);
-            color: white;
-        }
-
-        .section-browse-btn svg {
-            width: 16px;
-            height: 16px;
-        }
-
-        /* ==================== COURSE GRID ==================== */
-        .course-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 24px;
-            margin-bottom: 64px;
-        }
-
-        .course-card {
-            background: var(--bg-white);
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            box-shadow: var(--shadow-sm);
-            border: 1px solid var(--border-light);
-            transition: all 0.3s ease;
-            cursor: pointer;
-            text-decoration: none;
-            color: inherit;
-            display: block;
-        }
-
-        .course-card:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-xl);
-        }
-
-        .course-image-container {
-            position: relative;
-            height: 180px;
-            overflow: hidden;
-        }
-
-        .course-image {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.3s ease;
-        }
-
-        .course-card:hover .course-image {
-            transform: scale(1.05);
-        }
-
-        .course-bookmark {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            width: 36px;
-            height: 36px;
-            background: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: var(--shadow-md);
-            cursor: pointer;
-            transition: all 0.2s ease;
-            border: none;
-        }
-
-        .course-bookmark:hover {
-            transform: scale(1.1);
-        }
-
-        .course-bookmark.active {
-            background: var(--accent-coral);
-            color: white;
-        }
-
-        .course-bookmark svg {
-            width: 18px;
-            height: 18px;
-        }
-
-        .course-category {
-            position: absolute;
-            bottom: 12px;
-            left: 12px;
-            padding: 6px 12px;
-            border-radius: var(--radius-sm);
-            font-size: 12px;
-            font-weight: 600;
-            color: white;
-        }
-
-        .category-leadership { background: #10B981; }
-        .category-technical { background: var(--primary-blue); }
-        .category-compliance { background: #F59E0B; }
-        .category-soft-skills { background: #8B5CF6; }
-        .category-industry { background: #EC4899; }
-
-        .course-content {
-            padding: 20px;
-        }
-
-        .course-provider {
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--primary-blue);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 8px;
-        }
-
-        .course-title {
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 10px;
-            line-height: 1.4;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .course-description {
-            font-size: 14px;
-            color: var(--text-muted);
-            line-height: 1.5;
-            margin-bottom: 16px;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .course-meta {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            margin-bottom: 16px;
-        }
-
-        .course-meta-item {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        .course-meta-item svg {
-            width: 16px;
-            height: 16px;
-        }
-
-        .course-footer {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            padding-top: 16px;
-            border-top: 1px solid var(--border-light);
-        }
-
-        .course-price {
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--text-dark);
-        }
-
-        .course-price.free {
-            color: #10B981;
-        }
-
-        /* ==================== LOADING STATE ==================== */
-        .loading-container {
-            grid-column: 1 / -1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 80px 20px;
-        }
-
-        .loading-spinner {
-            width: 48px;
-            height: 48px;
-            border: 4px solid var(--border-light);
-            border-top-color: var(--primary-blue);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        .loading-text {
-            margin-top: 16px;
-            font-size: 15px;
-            color: var(--text-muted);
-        }
-
-        /* ==================== ERROR STATE ==================== */
-        .error-container {
-            grid-column: 1 / -1;
-            text-align: center;
-            padding: 60px 20px;
-            background: #FEF2F2;
-            border-radius: var(--radius-lg);
-            border: 1px solid #FECACA;
-        }
-
-        .error-container h3 {
-            color: #DC2626;
-            margin-bottom: 8px;
-        }
-
-        .error-container p {
-            color: #7F1D1D;
-            font-size: 14px;
-        }
-
-        /* ==================== EMPTY STATE ==================== */
-        .empty-state {
-            grid-column: 1 / -1;
-            text-align: center;
-            padding: 60px 20px;
-        }
-
-        .empty-state svg {
-            width: 64px;
-            height: 64px;
-            color: var(--text-light);
-            margin-bottom: 16px;
-        }
-
-        .empty-state h3 {
-            font-size: 18px;
-            font-weight: 600;
-            color: var(--text-dark);
-            margin-bottom: 8px;
-        }
-
-        .empty-state p {
-            color: var(--text-muted);
-            font-size: 14px;
-        }
-
-        /* ==================== RESPONSIVE ==================== */
-        @media (max-width: 1024px) {
-            .stats-inner {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .nav-container {
-                padding: 0 16px;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .hero {
-                padding: 40px 16px 60px;
-            }
-
-            .hero-search {
-                flex-direction: column;
-            }
-
-            .stats-inner {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 24px;
-            }
-
-            .main-content {
-                padding: 32px 16px;
-            }
-
-            .section-header {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 16px;
-            }
-
-            .course-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Development Portal | MTU Maintenance Canada</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #003963;
+  --primary-light: #0052a3;
+  --accent: #00b4d8;
+  --accent-glow: rgba(0, 180, 216, 0.15);
+  --magenta: #e63978;
+  --surface: #ffffff;
+  --bg: #f0f4f8;
+  --text: #1a2b3c;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --shadow: 0 4px 24px rgba(0, 57, 99, 0.08);
+  --shadow-hover: 0 12px 40px rgba(0, 57, 99, 0.15);
+  --radius: 16px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Outfit', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ========== HEADER ========== */
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 0;
+}
+
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.brand-text h1 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: -0.3px;
+}
+
+.brand-text span {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+/* ========== HERO BANNER ========== */
+.hero {
+  background: linear-gradient(135deg, var(--primary) 0%, #004d80 50%, var(--primary-light) 100%);
+  padding: 60px 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0, 180, 216, 0.25) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: -5%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(230, 57, 120, 0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 48px;
+}
+
+.hero-content h2 {
+  font-size: 42px;
+  font-weight: 800;
+  color: white;
+  letter-spacing: -1px;
+  margin-bottom: 12px;
+  line-height: 1.1;
+}
+
+.hero-content h2 span {
+  color: var(--accent);
+}
+
+.hero-content p {
+  font-size: 17px;
+  color: rgba(255,255,255,0.75);
+  max-width: 500px;
+  font-weight: 400;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 24px;
+}
+
+.hero-stat {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 16px;
+  padding: 24px 32px;
+  text-align: center;
+  min-width: 120px;
+}
+
+.hero-stat-value {
+  font-size: 36px;
+  font-weight: 800;
+  color: white;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.hero-stat-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+/* ========== FILTER SYSTEM (CSS Only) ========== */
+.filter-radios {
+  display: none;
+}
+
+.filter-nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+}
+
+.filter-nav-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.nav-pill {
+  padding: 10px 18px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  border: 2px solid transparent;
+  background: var(--bg);
+  color: var(--text-muted);
+}
+
+.nav-pill:hover {
+  background: var(--accent-glow);
+  color: var(--primary);
+  border-color: var(--accent);
+}
+
+/* Active states for filter labels */
+#filter-all:checked ~ .page-wrapper .filter-nav label[for="filter-all"],
+#filter-leadership:checked ~ .page-wrapper .filter-nav label[for="filter-leadership"],
+#filter-communication:checked ~ .page-wrapper .filter-nav label[for="filter-communication"],
+#filter-culture:checked ~ .page-wrapper .filter-nav label[for="filter-culture"],
+#filter-conflict:checked ~ .page-wrapper .filter-nav label[for="filter-conflict"],
+#filter-other:checked ~ .page-wrapper .filter-nav label[for="filter-other"] {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* ========== MAIN CONTENT ========== */
+.main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 48px 32px 80px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--border);
+}
+
+.section-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--accent-glow);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.section-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: -0.5px;
+}
+
+.section-count {
+  margin-left: auto;
+  background: var(--bg);
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* ========== COURSE GRID ========== */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 24px;
+  margin-bottom: 56px;
+}
+
+.course-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.course-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--primary));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+}
+
+.course-card:hover::before {
+  transform: scaleX(1);
+}
+
+.card-header {
+  padding: 24px 24px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: var(--accent-glow);
+  color: var(--primary);
+}
+
+.card-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.card-price.free {
+  color: var(--magenta);
+}
+
+.card-body {
+  padding: 20px 24px 24px;
+}
+
+.card-provider {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+  line-height: 1.35;
+  letter-spacing: -0.3px;
+}
+
+.card-desc {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 20px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-meta {
+  display: flex;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.meta-icon {
+  width: 28px;
+  height: 28px;
+  background: var(--bg);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+
+.category-section {
+  scroll-margin-top: 20px;
+}
+
+/* ========== CSS-ONLY FILTERING ========== */
+#filter-leadership:checked ~ .page-wrapper .main .category-section,
+#filter-communication:checked ~ .page-wrapper .main .category-section,
+#filter-culture:checked ~ .page-wrapper .main .category-section,
+#filter-conflict:checked ~ .page-wrapper .main .category-section,
+#filter-other:checked ~ .page-wrapper .main .category-section {
+  display: none;
+}
+
+#filter-leadership:checked ~ .page-wrapper .main #leadership { display: block; }
+#filter-communication:checked ~ .page-wrapper .main #communication { display: block; }
+#filter-culture:checked ~ .page-wrapper .main #culture { display: block; }
+#filter-conflict:checked ~ .page-wrapper .main #conflict { display: block; }
+#filter-other:checked ~ .page-wrapper .main #other { display: block; }
+
+/* ========== CSS-ONLY MODAL ========== */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 57, 99, 0.6);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.modal:target {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background: var(--surface);
+  border-radius: 24px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  transform: scale(0.9) translateY(20px);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 25px 80px rgba(0, 57, 99, 0.3);
+}
+
+.modal:target .modal-content {
+  transform: scale(1) translateY(0);
+}
+
+.modal-header {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  padding: 32px;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  background: rgba(255,255,255,0.15);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.modal-close:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+.modal-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  background: rgba(0, 180, 216, 0.3);
+  color: white;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 16px;
+}
+
+.modal-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: white;
+  line-height: 1.25;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.modal-provider {
+  font-size: 14px;
+  color: rgba(255,255,255,0.7);
+}
+
+.modal-body {
+  padding: 32px;
+}
+
+.modal-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.modal-stat {
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+}
+
+.modal-stat-icon {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.modal-stat-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 2px;
+}
+
+.modal-stat-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.modal-desc-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.modal-desc {
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.modal-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--magenta);
+  color: white;
+  padding: 16px 28px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.modal-cta:hover {
+  background: #c42e64;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(230, 57, 120, 0.35);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1100px) {
+  .hero-inner { flex-direction: column; text-align: center; }
+  .hero-content p { margin: 0 auto; }
+  .header-inner { flex-wrap: wrap; }
+}
+
+@media (max-width: 768px) {
+  .hero { padding: 40px 20px; }
+  .hero-content h2 { font-size: 32px; }
+  .hero-stats { flex-wrap: wrap; justify-content: center; }
+  .main { padding: 32px 20px 60px; }
+  .course-grid { grid-template-columns: 1fr; }
+  .filter-nav-inner { gap: 6px; }
+  .nav-pill { padding: 8px 14px; font-size: 12px; }
+  .modal-content { border-radius: 20px; }
+  .modal-stats { grid-template-columns: 1fr; }
+}
+</style>
 </head>
 <body>
 
-    <!-- Navigation -->
-    <nav class="nav-container">
-        <div class="nav-inner">
-            <a href="#" class="nav-logo">
-                <div class="nav-logo-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                </div>
-                Learning Portal
-            </a>
-            
-            <div class="nav-links">
-                <a href="#" class="nav-link active">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                    Home
-                </a>
-                <a href="#" class="nav-link">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                    Browse Courses
-                </a>
-                <a href="#" class="nav-link">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
-                    My Bookmarks
-                </a>
-                <a href="#" class="nav-link">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
-                    Admin Panel
-                </a>
-            </div>
-            
-            <div class="nav-user">
-                <div class="nav-user-avatar" id="userAvatar">--</div>
-                <span class="nav-user-name" id="userName">Loading...</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted);"><path d="m6 9 6 6 6-6"/></svg>
-            </div>
-        </div>
-    </nav>
+<!-- Hidden Radio Buttons for CSS-only filtering -->
+<input type="radio" name="filter" id="filter-all" class="filter-radios" checked>
+<input type="radio" name="filter" id="filter-leadership" class="filter-radios">
+<input type="radio" name="filter" id="filter-communication" class="filter-radios">
+<input type="radio" name="filter" id="filter-culture" class="filter-radios">
+<input type="radio" name="filter" id="filter-conflict" class="filter-radios">
+<input type="radio" name="filter" id="filter-other" class="filter-radios">
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-inner">
-            <div class="hero-badge">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
-                Professional Development
-            </div>
-            
-            <h1 class="hero-title">
-                Welcome back, <span id="heroUserName">there</span>
-            </h1>
-            
-            <p class="hero-subtitle">
-                Discover world-class training courses from top providers. Find the perfect course to advance your skills and accelerate your career growth.
-            </p>
-            
-            <div class="hero-search">
-                <input type="text" class="hero-search-input" placeholder="Search courses, skills, or providers..." id="searchInput">
-                <button class="hero-search-btn" onclick="performSearch()">Search</button>
-            </div>
-            
-            <div class="hero-tags">
-                <span class="hero-tags-label">Popular:</span>
-                <span class="hero-tag" onclick="filterByCategory('Leadership')">Leadership</span>
-                <span class="hero-tag" onclick="filterByCategory('Technical Skills')">Technical Skills</span>
-                <span class="hero-tag" onclick="filterByCategory('Compliance')">Compliance</span>
-                <span class="hero-tag" onclick="filterByCategory('Soft Skills')">Soft Skills</span>
-            </div>
-        </div>
-    </section>
+<div class="page-wrapper">
 
-    <!-- Stats Bar -->
-    <section class="stats-bar">
-        <div class="stats-inner">
-            <div class="stat-item">
-                <div class="stat-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                </div>
-                <div class="stat-number" id="statCourses">--</div>
-                <div class="stat-label">Courses Available</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                </div>
-                <div class="stat-number" id="statProviders">--</div>
-                <div class="stat-label">Training Providers</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
-                </div>
-                <div class="stat-number" id="statCategories">--</div>
-                <div class="stat-label">Categories</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                </div>
-                <div class="stat-number" id="statFormats">--</div>
-                <div class="stat-label">Learning Formats</div>
-            </div>
-        </div>
-    </section>
+<!-- Header -->
+<header class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>Professional Development Portal</h1>
+        <span>MTU Maintenance Canada</span>
+      </div>
+    </div>
+  </div>
+</header>
 
-    <!-- Main Content -->
-    <main class="main-content">
-        <!-- Featured Courses Section -->
-        <div class="section-header">
-            <div class="section-header-left">
-                <span class="section-badge">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7.5 19-4-8.5L2 8z"/></svg>
-                    FEATURED
-                </span>
-                <h2 class="section-title">Top Courses This Month</h2>
-            </div>
-            <button class="section-browse-btn" onclick="showAllCourses()">
-                Browse All
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </button>
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <h2>Invest in Your <span>Growth</span></h2>
+      <p>Discover curated professional development courses from leading training providers. Build new skills and advance your career.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-value">20</div>
+        <div class="hero-stat-label">Courses</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value">10</div>
+        <div class="hero-stat-label">Providers</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value">5</div>
+        <div class="hero-stat-label">Categories</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Filter Navigation -->
+<nav class="filter-nav">
+  <div class="filter-nav-inner">
+    <label for="filter-all" class="nav-pill">All Courses</label>
+    <label for="filter-leadership" class="nav-pill">👔 Leadership</label>
+    <label for="filter-communication" class="nav-pill">💬 Communication</label>
+    <label for="filter-culture" class="nav-pill">🌍 Culture</label>
+    <label for="filter-conflict" class="nav-pill">⚖️ Conflict</label>
+    <label for="filter-other" class="nav-pill">📋 Other</label>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<main class="main">
+
+  <!-- Leadership Section -->
+  <section class="category-section" id="leadership">
+    <div class="section-header">
+      <div class="section-icon">👔</div>
+      <h2 class="section-title">Leadership</h2>
+      <span class="section-count">5 courses</span>
+    </div>
+    <div class="course-grid">
+      <a class="course-card" href="#modal-1">
+        <div class="card-header">
+          <span class="card-badge">👔 Leadership</span>
+          <span class="card-price">$385</span>
         </div>
+        <div class="card-body">
+          <div class="card-provider">Kwela Leadership & Talent Management</div>
+          <h3 class="card-title">Leading High Performance Teams</h3>
+          <p class="card-desc">The ability to develop a strong sense of teamwork is a critical skill for any leader. This workshop provides skills to diagnose team performance and optimize it through hands-on simulation.</p>
+          <div class="card-meta">
+            <span class="meta-item"><span class="meta-icon">🕐</span>1/2 Day</span>
+            <span class="meta-item"><span class="meta-icon">💻</span>Virtual</span>
+          </div>
+        </div>
+      </a>
+      <a class="course-card" href="#modal-2">
+        <div class="card-header">
+          <span class="card-badge">👔 Leadership</span>
+          <span class="card-price">Contact</span>
+        </div>
+        <div class="card-body">
+          <div class="card-provider">Kwela Leadership & Talent Management</div>
+          <h3 class="card-title">Leading Change</h3>
+          <p class="card-desc">Lead organizational change effectively and guide teams through transitions with practical frameworks and strategies.</p>
+          <div class="card-meta">
+            <span class="meta-item"><span class="meta-icon">🕐</span>1/2-1 Day</span>
+            <span class="meta-item"><span class="meta-icon">💻</span>Hybrid</span>
+          </div>
+        </div>
+      </a>
+      <a class="course-card" href="#modal-3">
+        <div class="card-header">
+          <span class="card-badge">👔 Leadership</span>
+          <span class="card-price">$385</span>
+        </div>
+        <div class="card-body">
+          <div class="card-provider">Kwela Leadership & Talent Management</div>
+          <h3 class="card-title">Leading Self with Emotional Intelligence</h3>
+          <p class="card-desc">Build greater self-awareness, emotional regulation, and interpersonal effectiveness through exploring personal values and emotional triggers.</p>
+          <div class="card-meta">
+            <span class="meta-item"><span class="meta-icon">🕐</span>1/2 Day</span>
+            <span class="meta-item"><span class="meta-icon">💻</span>Virtual</span>
+          </div>
+        </div>
+      </a>
+      <a class="course-card" href="#modal-4">
+        <div class="card-header">
+          <span class="card-badge">👔 Leadership</span>
+          <span class="card-price">$495</span>
+        </div>
+        <div class="card-body">
+          <div class="card-provider">New Quest Consulting</div>
+          <h3 class="card-title">Performance Coaching</h3>
+          <p class="card-desc">Learn New Quest's 4-Step Coaching Model to build trust, accountability, and engagement through people-centered leadership.</p>
+          <div class="card-meta">
+            <span class="meta-item"><span class="meta-icon">🕐</span>2×½ Day</span>
+            <span class="meta-item"><span class="meta-icon">💻</span>Virtual</span>
+          </div>
+        </div>
+      </a>
+      <a class="course-card" href="#modal-5">
+        <div class="card-header">
+          <span class="card-badge">👔 Leadership</span>
+          <span class="card-price">$1,050</span>
+        </div>
+        <div class="card-body">
+          <div class="card-provider">Performance Management Consultants</div>
+          <h3 class="card-title">Strategic Thinking</h3>
+          <p class="card-desc">Develop the mindset and tools to align daily actions with organizational goals and balance strategic foresight with tactical execution.</p>
+          <div class="card-meta">
+            <span class="meta-item"><span class="meta-icon">🕐</span>2 Days</span>
+            <span class="meta-item"><span class="meta-icon">💻</span>Virtual</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Communication Section -->
+  <section class="category-section" id="communication">
+    <div class="section-header">
+      <div class="section-icon">💬</div>
+      <h2 class="section-title">Communication</h2>
+      <span class="section-count">5 courses</span>
+    </div>
+    <div class="course-grid">
+      <a class="course-card" href="#modal-6">
+        <div class="card-header">
+          <span class="card-badge">💬 Communication</span>
+          <span class="card-price">$2,695</span>
+        </div>
+        <div class="card-body">
+          <div class="card-provider">Canadian Management Centre</div>
+          <h3 class="card-title">Communicating Up, Down, and Across</h3>
+          <p class="card-desc">Master communication across all organizational levels—from direct reports and peers to senior leadership.</p>
+          <div class="card-meta">
+            <span class="meta-item"><span class="meta-icon">🕐</span>2 Days</span>
+            <span class="meta-item"><span class="meta-icon">💻</span>Hybrid</span>
+          </div>
+        </div>
+      </a>
+      <a class="course-card" href="#modal-7">
+        <div class="card-header">
+          <span class="card-badge">💬 Communication</span>
+          <span class="card-price">$385</span>
+        </div>
+        <div class="card-body">
+          <div class="card-provider">Kwela Leadership & Talent Management</div>
+          <h3 class="card-title">Presenting Like a Pro</h3>
+          <p class="card-desc">Strengthen your presentation skills and leadership presence through practice, videotaping, and feedback.</p>
+          <div class="card-meta">
+            <span class="meta-item"><span class="meta-icon">🕐</span>1/2 Day</span>
+            <span class="meta-item"><span class="meta-icon">💻</span>Virtual</span>
+          </div>
+        </div>
+      </a>
+      <a class="course-card" href="#modal-8">
+        <div class="card-header">
+          <span class="card-badge">💬 Communication</span>
+          <span class="card-price">$595</span>
+        </div>
+        <div class="card-body">
+          <div class="card-provider">Performance Management Consultants</div>
+          <h3 class="card-title">Critical Conversations</h3>
+          <p class="card-desc">Navigate emotionally charged discussions with confidence, clarity, and care while preserving relationships.</p>
+          <div class="card-meta">
+            <span class="meta-item"><span class="meta-icon">🕐</span>1 Day</span>
+            <span class="meta-item"><span class="meta-icon">💻</span>Virtual</span>
+          </div>
+        </div>
+      </a>
+      <a class="course-card" href="#modal-9">
+        <div class="card-header">
+          <span class="card-badge">💬 Communication</span>
+          <span class="card-price">$2,695</span>
+        </div>
+        <div class="card-body">
+          <div class="card-provider">Canadian Management Centre</div>
+          <h3 class="card-title">Communicate with Diplomacy & Tact</h3>
+          <p class="card-desc">Develop emotional awareness, tactful delivery, and credibility in workplace interactions.</p>
+          <div class="card-meta">
+            <span class="meta-item"><span class="meta-icon">🕐</span>2 Days</span>
+            <span class="meta-item"><span class="meta-icon">💻</span>Hybrid</span>
+          </div>
+        </div>
+      </a>
+      <a class="course-card" href="#modal-10">
+        <div class="card-header">
+          <span class="card-badge">💬 Communication</span>
+          <span class="card-price">$1,150</span>
+        </div>
+        <div class="card-body">
+          <div class="card-provider">Great Canadian Training</div>
+          <h3 class="card-title">Business Writing that Works</h3>
+          <p class="card-desc">Write clearly and professionally across emails, reports, and digital platforms with hands-on practice.</p>
+          <div class="card-meta">
+            <span class="meta-item"><span class="meta-icon">🕐</span>2 Days</span>
+            <span class="meta-item"><span class="meta-icon">💻</span>Virtual</span>
+          </div>
+        </div>
+      </a>
         
-        <div class="course-grid" id="featuredCourses">
-            <div class="loading-container">
-                <div class="loading-spinner"></div>
-                <p class="loading-text">Loading courses...</p>
-            </div>
-        </div>
+    </div>
+  </section>
 
-        <!-- All Courses Section -->
-        <div class="section-header">
-            <div class="section-header-left">
-                <span class="section-badge">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                    ALL COURSES
-                </span>
-                <h2 class="section-title">Browse All Courses</h2>
-            </div>
+  <!-- Culture & Diversity Section -->
+  <section class="category-section" id="culture">
+    <div class="section-header">
+      <div class="section-icon">🌍</div>
+      <h2 class="section-title">Culture & Diversity</h2>
+      <span class="section-count">4 courses</span>
+    </div>
+    <div class="course-grid">
+      <a class="course-card" href="#modal-11">
+        <div class="card-header">
+          <span class="card-badge">🌍 Culture</span>
+          <span class="card-price">$614</span>
         </div>
-        
-        <div class="course-grid" id="allCourses">
-            <div class="loading-container">
-                <div class="loading-spinner"></div>
-                <p class="loading-text">Loading courses...</p>
-            </div>
+        <div class="card-body">
+          <div class="card-provider">Sensitivity Training Canada</div>
+          <h3 class="card-title">Cultural Awareness Workshop</h3>
+          <p class="card-desc">Promote a psychologically safe and inclusive environment where all backgrounds feel respected and valued.</p>
+          <div class="card-meta">
+            <span class="meta-item"><span class="meta-icon">🕐</span>2.5 Hours</span>
+            <span class="meta-item"><span class="meta-icon">💻</span>Virtual</span>
+          </div>
         </div>
-    </main>
+      </a>
+      <a class="course-card" href="#modal-12">
+        <div class="card-header">
+          <span class="card-badge">🌍 Culture</span>
+          <span class="card-price">$695</span>
+        </div>
+        <div class="card-body">
+          <div class="card-provider">Performance Management Consultants</div>
+          <h3 class="card-title">Creativity and Innovation</h3>
+          <p class="card-desc">Foster creative thinking and innovative problem-solving in your team.</p>
+          <div class="card-meta">
+            <span class="meta-item"><span class="meta-icon">🕐</span>1 Day</span>
+            <span class="meta-item"><span class="meta-icon">💻</span>Virtual</span>
+          </div>
+        </div>
+      </a>
+      <a class="course-card" href="#modal-13">
+        <div class="card-header">
+          <span class="card-badge">🌍 Culture</span>
+          <span class="card-price">$50</span>
+        </div>
+        <div class="card-body">
+          <div class="card-provider">Excellence Canada</div>
+          <h3 class="card-title">Diversity, Sensitivity & Inclusion</h3>
+          <p class="card-desc">Transform DEI knowledge into actionable and impactful change.</p>
+          <div class="card-meta">
+            <span class="meta-item"><span class="meta-icon">🕐</span>Self-Paced</span>
+            <span class="meta-item"><span class="meta-icon">💻</span>Virtual</span>
+          </div>
+        </div>
+      </a>
+      <a class="course-card" href="#modal-14">
+        <div class="card-header">
+          <span class="card-badge">🌍 Culture</span>
+          <span class="card-price free">Free</span>
+        </div>
+        <div class="card-body">
+          <div class="card-provider">Government of Canada</div>
+          <h3 class="card-title">Moving From Bias to Inclusion</h3>
+          <p class="card-desc">Recognize unconscious biases and develop an inclusive mindset when making decisions.</p>
+          <div class="card-meta">
+            <span class="meta-item"><span class="meta-icon">🕐</span>1 Hour</span>
+            <span class="meta-item"><span class="meta-icon">💻</span>Virtual</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
 
-    <!-- Load the JavaScript from GitHub -->
-    <script src="https://cdn.jsdelivr.net/gh/adamnyaradi/MTU-Learning-Catalog@main/learning-portal.js"></script>
+  <!-- Conflict Resolution Section -->
+  <section class="category-section" id="conflict">
+    <div class="section-header">
+      <div class="section-icon">⚖️</div>
+      <h2 class="section-title">Conflict Resolution</h2>
+      <span class="section-count">3 courses</span>
+    </div>
+    <div class="course-grid">
+      <a class="course-card" href="#modal-15">
+        <div class="card-header">
+          <span class="card-badge">⚖️ Conflict</span>
+          <span class="card-price">$385</span>
+        </div>
+        <div class="card-body">
+          <div class="card-provider">Kwela Leadership & Talent Management</div>
+          <h3 class="card-title">Conflict Resolution</h3>
+          <p class="card-desc">Practical conflict resolution skills for everyday workplace situations.</p>
+          <div class="card-meta">
+            <span class="meta-item"><span class="meta-icon">🕐</span>1/2 Day</span>
+            <span class="meta-item"><span class="meta-icon">💻</span>Virtual</span>
+          </div>
+        </div>
+      </a>
+      <a class="course-card" href="#modal-16">
+        <div class="card-header">
+          <span class="card-badge">⚖️ Conflict</span>
+          <span class="card-price">$822</span>
+        </div>
+        <div class="card-body">
+          <div class="card-provider">Justice Institute of BC</div>
+          <h3 class="card-title">Communicating in Conflict</h3>
+          <p class="card-desc">Real-time communication skills for navigating conflict with empathic listening and assertive expression.</p>
+          <div class="card-meta">
+            <span class="meta-item"><span class="meta-icon">🕐</span>3 Days</span>
+            <span class="meta-item"><span class="meta-icon">💻</span>Hybrid</span>
+          </div>
+        </div>
+      </a>
+      <a class="course-card" href="#modal-17">
+        <div class="card-header">
+          <span class="card-badge">⚖️ Conflict</span>
+          <span class="card-price">$239</span>
+        </div>
+        <div class="card-body">
+          <div class="card-provider">Justice Institute of BC</div>
+          <h3 class="card-title">De-Escalating Hostility</h3>
+          <p class="card-desc">Manage emotionally charged or hostile interactions and respond effectively.</p>
+          <div class="card-meta">
+            <span class="meta-item"><span class="meta-icon">🕐</span>1 Day</span>
+            <span class="meta-item"><span class="meta-icon">💻</span>Virtual</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
 
+  <!-- Other Section -->
+  <section class="category-section" id="other">
+    <div class="section-header">
+      <div class="section-icon">📋</div>
+      <h2 class="section-title">Other</h2>
+      <span class="section-count">3 courses</span>
+    </div>
+    <div class="course-grid">
+      <a class="course-card" href="#modal-18">
+        <div class="card-header">
+          <span class="card-badge">📋 Other</span>
+          <span class="card-price">$385</span>
+        </div>
+        <div class="card-body">
+          <div class="card-provider">Kwela Leadership & Talent Management</div>
+          <h3 class="card-title">Get Organized</h3>
+          <p class="card-desc">Take control of your time, reduce stress, and work more strategically with Microsoft Outlook.</p>
+          <div class="card-meta">
+            <span class="meta-item"><span class="meta-icon">🕐</span>1/2 Day</span>
+            <span class="meta-item"><span class="meta-icon">💻</span>Virtual</span>
+          </div>
+        </div>
+      </a>
+      <a class="course-card" href="#modal-19">
+        <div class="card-header">
+          <span class="card-badge">📋 Other</span>
+          <span class="card-price">$695</span>
+        </div>
+        <div class="card-body">
+          <div class="card-provider">On-Track Corporate Training</div>
+          <h3 class="card-title">Stress Management</h3>
+          <p class="card-desc">Build resilience and practical tools for well-being through emotional intelligence and mindset reframing.</p>
+          <div class="card-meta">
+            <span class="meta-item"><span class="meta-icon">🕐</span>1 Day</span>
+            <span class="meta-item"><span class="meta-icon">💻</span>Hybrid</span>
+          </div>
+        </div>
+      </a>
+      <a class="course-card" href="#modal-20">
+        <div class="card-header">
+          <span class="card-badge">📋 Other</span>
+          <span class="card-price">$1,050</span>
+        </div>
+        <div class="card-body">
+          <div class="card-provider">Performance Management Consultants</div>
+          <h3 class="card-title">Leading with Influence</h3>
+          <p class="card-desc">Drive change without relying on formal authority through authentic leadership and clear communication.</p>
+          <div class="card-meta">
+            <span class="meta-item"><span class="meta-icon">🕐</span>2 Days</span>
+            <span class="meta-item"><span class="meta-icon">💻</span>Virtual</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+</div><!-- end page-wrapper -->
+
+<!-- ========== MODALS ========== -->
+
+<!-- Modal 1 -->
+<div class="modal" id="modal-1">
+  <div class="modal-content">
+    <div class="modal-header">
+      <a href="#" class="modal-close">×</a>
+      <span class="modal-badge">👔 Leadership</span>
+      <h3 class="modal-title">Leading High Performance Teams</h3>
+      <p class="modal-provider">Kwela Leadership & Talent Management</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-stats">
+        <div class="modal-stat"><div class="modal-stat-icon">🕐</div><div class="modal-stat-value">1/2 Day</div><div class="modal-stat-label">Duration</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💻</div><div class="modal-stat-value">Virtual</div><div class="modal-stat-label">Format</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💰</div><div class="modal-stat-value">$385</div><div class="modal-stat-label">Price</div></div>
+      </div>
+      <div class="modal-desc-label">About This Course</div>
+      <p class="modal-desc">The ability to develop a strong sense of teamwork is a critical skill for any leader. This workshop provides skills to diagnose team performance and optimize it through hands-on simulation. Participants will learn to identify common teamwork pitfalls, develop strategies for building trust and accountability, and practice techniques for fostering collaboration across diverse team members.</p>
+      <a href="https://kwelaleadership.com/training/teamwork-for-team-leaders/" target="_blank" class="modal-cta">Learn More & Register →</a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 2 -->
+<div class="modal" id="modal-2">
+  <div class="modal-content">
+    <div class="modal-header">
+      <a href="#" class="modal-close">×</a>
+      <span class="modal-badge">👔 Leadership</span>
+      <h3 class="modal-title">Leading Change</h3>
+      <p class="modal-provider">Kwela Leadership & Talent Management</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-stats">
+        <div class="modal-stat"><div class="modal-stat-icon">🕐</div><div class="modal-stat-value">1/2-1 Day</div><div class="modal-stat-label">Duration</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💻</div><div class="modal-stat-value">Hybrid</div><div class="modal-stat-label">Format</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💰</div><div class="modal-stat-value">Contact</div><div class="modal-stat-label">Price</div></div>
+      </div>
+      <div class="modal-desc-label">About This Course</div>
+      <p class="modal-desc">Lead organizational change effectively and guide teams through transitions with practical frameworks and strategies. This course covers change management models, stakeholder engagement techniques, and communication strategies for navigating resistance and building buy-in during periods of organizational transformation.</p>
+      <a href="https://kwelaleadership.com/training/" target="_blank" class="modal-cta">Learn More & Register →</a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 3 -->
+<div class="modal" id="modal-3">
+  <div class="modal-content">
+    <div class="modal-header">
+      <a href="#" class="modal-close">×</a>
+      <span class="modal-badge">👔 Leadership</span>
+      <h3 class="modal-title">Leading Self with Emotional Intelligence</h3>
+      <p class="modal-provider">Kwela Leadership & Talent Management</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-stats">
+        <div class="modal-stat"><div class="modal-stat-icon">🕐</div><div class="modal-stat-value">1/2 Day</div><div class="modal-stat-label">Duration</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💻</div><div class="modal-stat-value">Virtual</div><div class="modal-stat-label">Format</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💰</div><div class="modal-stat-value">$385</div><div class="modal-stat-label">Price</div></div>
+      </div>
+      <div class="modal-desc-label">About This Course</div>
+      <p class="modal-desc">Build greater self-awareness, emotional regulation, and interpersonal effectiveness through exploring personal values and emotional triggers. Learn to recognize and manage your emotions, understand how they impact your leadership style, and develop strategies for maintaining composure and making thoughtful decisions under pressure.</p>
+      <a href="https://kwelaleadership.com/training/leading-self-with-emotional-intelligence/" target="_blank" class="modal-cta">Learn More & Register →</a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 4 -->
+<div class="modal" id="modal-4">
+  <div class="modal-content">
+    <div class="modal-header">
+      <a href="#" class="modal-close">×</a>
+      <span class="modal-badge">👔 Leadership</span>
+      <h3 class="modal-title">Performance Coaching</h3>
+      <p class="modal-provider">New Quest Consulting</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-stats">
+        <div class="modal-stat"><div class="modal-stat-icon">🕐</div><div class="modal-stat-value">2×½ Day</div><div class="modal-stat-label">Duration</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💻</div><div class="modal-stat-value">Virtual</div><div class="modal-stat-label">Format</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💰</div><div class="modal-stat-value">$495</div><div class="modal-stat-label">Price</div></div>
+      </div>
+      <div class="modal-desc-label">About This Course</div>
+      <p class="modal-desc">Learn New Quest's 4-Step Coaching Model to build trust, accountability, and engagement through people-centered leadership. This program equips managers with practical coaching skills to develop their team members, improve performance conversations, and create a culture of continuous growth and feedback.</p>
+      <a href="https://newquestconsulting.com/performance-coaching-online/" target="_blank" class="modal-cta">Learn More & Register →</a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 5 -->
+<div class="modal" id="modal-5">
+  <div class="modal-content">
+    <div class="modal-header">
+      <a href="#" class="modal-close">×</a>
+      <span class="modal-badge">👔 Leadership</span>
+      <h3 class="modal-title">Strategic Thinking</h3>
+      <p class="modal-provider">Performance Management Consultants</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-stats">
+        <div class="modal-stat"><div class="modal-stat-icon">🕐</div><div class="modal-stat-value">2 Days</div><div class="modal-stat-label">Duration</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💻</div><div class="modal-stat-value">Virtual</div><div class="modal-stat-label">Format</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💰</div><div class="modal-stat-value">$1,050</div><div class="modal-stat-label">Price</div></div>
+      </div>
+      <div class="modal-desc-label">About This Course</div>
+      <p class="modal-desc">Develop the mindset and tools to align daily actions with organizational goals and balance strategic foresight with tactical execution. Participants will learn frameworks for analyzing complex business environments, identifying opportunities, and translating high-level strategy into actionable plans.</p>
+      <a href="https://pmctraining.com/training/strategic-thinking/" target="_blank" class="modal-cta">Learn More & Register →</a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 6 -->
+<div class="modal" id="modal-6">
+  <div class="modal-content">
+    <div class="modal-header">
+      <a href="#" class="modal-close">×</a>
+      <span class="modal-badge">💬 Communication</span>
+      <h3 class="modal-title">Communicating Up, Down, and Across</h3>
+      <p class="modal-provider">Canadian Management Centre</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-stats">
+        <div class="modal-stat"><div class="modal-stat-icon">🕐</div><div class="modal-stat-value">2 Days</div><div class="modal-stat-label">Duration</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💻</div><div class="modal-stat-value">Hybrid</div><div class="modal-stat-label">Format</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💰</div><div class="modal-stat-value">$2,695</div><div class="modal-stat-label">Price</div></div>
+      </div>
+      <div class="modal-desc-label">About This Course</div>
+      <p class="modal-desc">Master communication across all organizational levels—from direct reports and peers to senior leadership. This comprehensive program teaches you to adapt your communication style for different audiences, deliver clear and compelling messages, and build productive relationships throughout your organization.</p>
+      <a href="https://cmcoutperform.com/communicating-up-down-and-across-the-organization" target="_blank" class="modal-cta">Learn More & Register →</a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 7 -->
+<div class="modal" id="modal-7">
+  <div class="modal-content">
+    <div class="modal-header">
+      <a href="#" class="modal-close">×</a>
+      <span class="modal-badge">💬 Communication</span>
+      <h3 class="modal-title">Presenting Like a Pro</h3>
+      <p class="modal-provider">Kwela Leadership & Talent Management</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-stats">
+        <div class="modal-stat"><div class="modal-stat-icon">🕐</div><div class="modal-stat-value">1/2 Day</div><div class="modal-stat-label">Duration</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💻</div><div class="modal-stat-value">Virtual</div><div class="modal-stat-label">Format</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💰</div><div class="modal-stat-value">$385</div><div class="modal-stat-label">Price</div></div>
+      </div>
+      <div class="modal-desc-label">About This Course</div>
+      <p class="modal-desc">Strengthen your presentation skills and leadership presence through practice, videotaping, and feedback. Learn techniques for engaging your audience, structuring compelling narratives, managing nerves, and delivering presentations with confidence and impact in both virtual and in-person settings.</p>
+      <a href="https://kwelaleadership.com/training/presentation-skills/" target="_blank" class="modal-cta">Learn More & Register →</a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 8 -->
+<div class="modal" id="modal-8">
+  <div class="modal-content">
+    <div class="modal-header">
+      <a href="#" class="modal-close">×</a>
+      <span class="modal-badge">💬 Communication</span>
+      <h3 class="modal-title">Critical Conversations</h3>
+      <p class="modal-provider">Performance Management Consultants</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-stats">
+        <div class="modal-stat"><div class="modal-stat-icon">🕐</div><div class="modal-stat-value">1 Day</div><div class="modal-stat-label">Duration</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💻</div><div class="modal-stat-value">Virtual</div><div class="modal-stat-label">Format</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💰</div><div class="modal-stat-value">$595</div><div class="modal-stat-label">Price</div></div>
+      </div>
+      <div class="modal-desc-label">About This Course</div>
+      <p class="modal-desc">Navigate emotionally charged discussions with confidence, clarity, and care while preserving relationships. Learn frameworks for preparing for difficult conversations, managing your emotions and the emotions of others, and achieving productive outcomes even in high-stakes situations.</p>
+      <a href="https://pmctraining.com/training/critical-conversations/" target="_blank" class="modal-cta">Learn More & Register →</a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 9 -->
+<div class="modal" id="modal-9">
+  <div class="modal-content">
+    <div class="modal-header">
+      <a href="#" class="modal-close">×</a>
+      <span class="modal-badge">💬 Communication</span>
+      <h3 class="modal-title">Communicate with Diplomacy & Tact</h3>
+      <p class="modal-provider">Canadian Management Centre</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-stats">
+        <div class="modal-stat"><div class="modal-stat-icon">🕐</div><div class="modal-stat-value">2 Days</div><div class="modal-stat-label">Duration</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💻</div><div class="modal-stat-value">Hybrid</div><div class="modal-stat-label">Format</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💰</div><div class="modal-stat-value">$2,695</div><div class="modal-stat-label">Price</div></div>
+      </div>
+      <div class="modal-desc-label">About This Course</div>
+      <p class="modal-desc">Develop emotional awareness, tactful delivery, and credibility in workplace interactions. This program helps you communicate sensitive messages effectively, build trust through authentic dialogue, and maintain professional relationships even when delivering difficult news or navigating disagreements.</p>
+      <a href="https://cmcoutperform.com/how-to-communicate-with-diplomacy-tact-and-credibility" target="_blank" class="modal-cta">Learn More & Register →</a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 10 -->
+<div class="modal" id="modal-10">
+  <div class="modal-content">
+    <div class="modal-header">
+      <a href="#" class="modal-close">×</a>
+      <span class="modal-badge">💬 Communication</span>
+      <h3 class="modal-title">Business Writing that Works</h3>
+      <p class="modal-provider">Great Canadian Training</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-stats">
+        <div class="modal-stat"><div class="modal-stat-icon">🕐</div><div class="modal-stat-value">2 Days</div><div class="modal-stat-label">Duration</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💻</div><div class="modal-stat-value">Virtual</div><div class="modal-stat-label">Format</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💰</div><div class="modal-stat-value">$1,150</div><div class="modal-stat-label">Price</div></div>
+      </div>
+      <div class="modal-desc-label">About This Course</div>
+      <p class="modal-desc">Write clearly and professionally across emails, reports, and digital platforms with hands-on practice. Learn to organize your thoughts, choose the right tone for your audience, eliminate jargon, and produce polished business documents that achieve your communication goals.</p>
+      <a href="https://greatcanadiantraining.ca/courses/business-writing-that-works-complete/" target="_blank" class="modal-cta">Learn More & Register →</a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 11 -->
+<div class="modal" id="modal-11">
+  <div class="modal-content">
+    <div class="modal-header">
+      <a href="#" class="modal-close">×</a>
+      <span class="modal-badge">🌍 Culture</span>
+      <h3 class="modal-title">Cultural Awareness Workshop</h3>
+      <p class="modal-provider">Sensitivity Training Canada</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-stats">
+        <div class="modal-stat"><div class="modal-stat-icon">🕐</div><div class="modal-stat-value">2.5 Hours</div><div class="modal-stat-label">Duration</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💻</div><div class="modal-stat-value">Virtual</div><div class="modal-stat-label">Format</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💰</div><div class="modal-stat-value">$614</div><div class="modal-stat-label">Price</div></div>
+      </div>
+      <div class="modal-desc-label">About This Course</div>
+      <p class="modal-desc">Promote a psychologically safe and inclusive environment where all backgrounds feel respected and valued. This workshop helps participants understand cultural differences, recognize their own cultural lens, and develop practical skills for working effectively across cultures in diverse workplaces.</p>
+      <a href="https://www.eventbrite.ca/e/cultural-sensitivity-training-workshop-tickets" target="_blank" class="modal-cta">Learn More & Register →</a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 12 -->
+<div class="modal" id="modal-12">
+  <div class="modal-content">
+    <div class="modal-header">
+      <a href="#" class="modal-close">×</a>
+      <span class="modal-badge">🌍 Culture</span>
+      <h3 class="modal-title">Creativity and Innovation</h3>
+      <p class="modal-provider">Performance Management Consultants</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-stats">
+        <div class="modal-stat"><div class="modal-stat-icon">🕐</div><div class="modal-stat-value">1 Day</div><div class="modal-stat-label">Duration</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💻</div><div class="modal-stat-value">Virtual</div><div class="modal-stat-label">Format</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💰</div><div class="modal-stat-value">$695</div><div class="modal-stat-label">Price</div></div>
+      </div>
+      <div class="modal-desc-label">About This Course</div>
+      <p class="modal-desc">Foster creative thinking and innovative problem-solving in your team. Learn techniques for generating new ideas, overcoming creative blocks, building a culture that encourages experimentation, and turning innovative concepts into practical solutions that drive business results.</p>
+      <a href="https://pmctraining.com/training/creativity-and-innovation/" target="_blank" class="modal-cta">Learn More & Register →</a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 13 -->
+<div class="modal" id="modal-13">
+  <div class="modal-content">
+    <div class="modal-header">
+      <a href="#" class="modal-close">×</a>
+      <span class="modal-badge">🌍 Culture</span>
+      <h3 class="modal-title">Diversity, Sensitivity & Inclusion</h3>
+      <p class="modal-provider">Excellence Canada</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-stats">
+        <div class="modal-stat"><div class="modal-stat-icon">🕐</div><div class="modal-stat-value">Self-Paced</div><div class="modal-stat-label">Duration</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💻</div><div class="modal-stat-value">Virtual</div><div class="modal-stat-label">Format</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💰</div><div class="modal-stat-value">$50</div><div class="modal-stat-label">Price</div></div>
+      </div>
+      <div class="modal-desc-label">About This Course</div>
+      <p class="modal-desc">Transform DEI knowledge into actionable and impactful change. This self-paced course provides foundational understanding of diversity, equity, and inclusion concepts, along with practical strategies for creating more inclusive workplaces and contributing to positive organizational culture.</p>
+      <a href="https://excellence.ca/training/diversity-sensitivity-and-inclusion/" target="_blank" class="modal-cta">Learn More & Register →</a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 14 -->
+<div class="modal" id="modal-14">
+  <div class="modal-content">
+    <div class="modal-header">
+      <a href="#" class="modal-close">×</a>
+      <span class="modal-badge">🌍 Culture</span>
+      <h3 class="modal-title">Moving From Bias to Inclusion</h3>
+      <p class="modal-provider">Government of Canada</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-stats">
+        <div class="modal-stat"><div class="modal-stat-icon">🕐</div><div class="modal-stat-value">1 Hour</div><div class="modal-stat-label">Duration</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💻</div><div class="modal-stat-value">Virtual</div><div class="modal-stat-label">Format</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💰</div><div class="modal-stat-value">Free</div><div class="modal-stat-label">Price</div></div>
+      </div>
+      <div class="modal-desc-label">About This Course</div>
+      <p class="modal-desc">Recognize unconscious biases and develop an inclusive mindset when making decisions. This free course from the Government of Canada helps participants understand how bias affects workplace interactions and provides tools for making more equitable decisions in hiring, performance management, and daily interactions.</p>
+      <a href="https://www.csps-efpc.gc.ca/catalogue/courses-eng.aspx?code=I60" target="_blank" class="modal-cta">Learn More & Register →</a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 15 -->
+<div class="modal" id="modal-15">
+  <div class="modal-content">
+    <div class="modal-header">
+      <a href="#" class="modal-close">×</a>
+      <span class="modal-badge">⚖️ Conflict</span>
+      <h3 class="modal-title">Conflict Resolution</h3>
+      <p class="modal-provider">Kwela Leadership & Talent Management</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-stats">
+        <div class="modal-stat"><div class="modal-stat-icon">🕐</div><div class="modal-stat-value">1/2 Day</div><div class="modal-stat-label">Duration</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💻</div><div class="modal-stat-value">Virtual</div><div class="modal-stat-label">Format</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💰</div><div class="modal-stat-value">$385</div><div class="modal-stat-label">Price</div></div>
+      </div>
+      <div class="modal-desc-label">About This Course</div>
+      <p class="modal-desc">Practical conflict resolution skills for everyday workplace situations. Learn to identify sources of conflict, understand different conflict styles, and apply proven techniques for resolving disagreements constructively while maintaining positive working relationships.</p>
+      <a href="https://kwelaleadership.com/training/communication-conflict-resolution/" target="_blank" class="modal-cta">Learn More & Register →</a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 16 -->
+<div class="modal" id="modal-16">
+  <div class="modal-content">
+    <div class="modal-header">
+      <a href="#" class="modal-close">×</a>
+      <span class="modal-badge">⚖️ Conflict</span>
+      <h3 class="modal-title">Communicating in Conflict</h3>
+      <p class="modal-provider">Justice Institute of BC</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-stats">
+        <div class="modal-stat"><div class="modal-stat-icon">🕐</div><div class="modal-stat-value">3 Days</div><div class="modal-stat-label">Duration</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💻</div><div class="modal-stat-value">Hybrid</div><div class="modal-stat-label">Format</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💰</div><div class="modal-stat-value">$822</div><div class="modal-stat-label">Price</div></div>
+      </div>
+      <div class="modal-desc-label">About This Course</div>
+      <p class="modal-desc">Real-time communication skills for navigating conflict with empathic listening and assertive expression. This intensive program provides deep practice in active listening, expressing needs clearly, managing emotional reactions, and facilitating productive dialogue even in challenging situations.</p>
+      <a href="https://www.jibc.ca/course/communicating-conflict-strategies-and-skills" target="_blank" class="modal-cta">Learn More & Register →</a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 17 -->
+<div class="modal" id="modal-17">
+  <div class="modal-content">
+    <div class="modal-header">
+      <a href="#" class="modal-close">×</a>
+      <span class="modal-badge">⚖️ Conflict</span>
+      <h3 class="modal-title">De-Escalating Hostility</h3>
+      <p class="modal-provider">Justice Institute of BC</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-stats">
+        <div class="modal-stat"><div class="modal-stat-icon">🕐</div><div class="modal-stat-value">1 Day</div><div class="modal-stat-label">Duration</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💻</div><div class="modal-stat-value">Virtual</div><div class="modal-stat-label">Format</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💰</div><div class="modal-stat-value">$239</div><div class="modal-stat-label">Price</div></div>
+      </div>
+      <div class="modal-desc-label">About This Course</div>
+      <p class="modal-desc">Manage emotionally charged or hostile interactions and respond effectively. Learn to recognize escalation warning signs, apply de-escalation techniques, maintain your own composure under pressure, and guide interactions toward safer, more productive outcomes.</p>
+      <a href="https://www.jibc.ca/course/de-escalating-hostility" target="_blank" class="modal-cta">Learn More & Register →</a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 18 -->
+<div class="modal" id="modal-18">
+  <div class="modal-content">
+    <div class="modal-header">
+      <a href="#" class="modal-close">×</a>
+      <span class="modal-badge">📋 Other</span>
+      <h3 class="modal-title">Get Organized</h3>
+      <p class="modal-provider">Kwela Leadership & Talent Management</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-stats">
+        <div class="modal-stat"><div class="modal-stat-icon">🕐</div><div class="modal-stat-value">1/2 Day</div><div class="modal-stat-label">Duration</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💻</div><div class="modal-stat-value">Virtual</div><div class="modal-stat-label">Format</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💰</div><div class="modal-stat-value">$385</div><div class="modal-stat-label">Price</div></div>
+      </div>
+      <div class="modal-desc-label">About This Course</div>
+      <p class="modal-desc">Take control of your time, reduce stress, and work more strategically with Microsoft Outlook. Learn practical techniques for managing email overload, organizing your calendar, prioritizing tasks, and building sustainable productivity habits that help you focus on what matters most.</p>
+      <a href="https://kwelaleadership.com/training/time-management/" target="_blank" class="modal-cta">Learn More & Register →</a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 19 -->
+<div class="modal" id="modal-19">
+  <div class="modal-content">
+    <div class="modal-header">
+      <a href="#" class="modal-close">×</a>
+      <span class="modal-badge">📋 Other</span>
+      <h3 class="modal-title">Stress Management</h3>
+      <p class="modal-provider">On-Track Corporate Training</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-stats">
+        <div class="modal-stat"><div class="modal-stat-icon">🕐</div><div class="modal-stat-value">1 Day</div><div class="modal-stat-label">Duration</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💻</div><div class="modal-stat-value">Hybrid</div><div class="modal-stat-label">Format</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💰</div><div class="modal-stat-value">$695</div><div class="modal-stat-label">Price</div></div>
+      </div>
+      <div class="modal-desc-label">About This Course</div>
+      <p class="modal-desc">Build resilience and practical tools for well-being through emotional intelligence and mindset reframing. Learn to identify your stress triggers, develop healthy coping strategies, build mental resilience, and create sustainable practices for maintaining balance in demanding work environments.</p>
+      <a href="https://ontracktraining.ca/soft-skills-training/stress-management/" target="_blank" class="modal-cta">Learn More & Register →</a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 20 -->
+<div class="modal" id="modal-20">
+  <div class="modal-content">
+    <div class="modal-header">
+      <a href="#" class="modal-close">×</a>
+      <span class="modal-badge">📋 Other</span>
+      <h3 class="modal-title">Leading with Influence</h3>
+      <p class="modal-provider">Performance Management Consultants</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-stats">
+        <div class="modal-stat"><div class="modal-stat-icon">🕐</div><div class="modal-stat-value">2 Days</div><div class="modal-stat-label">Duration</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💻</div><div class="modal-stat-value">Virtual</div><div class="modal-stat-label">Format</div></div>
+        <div class="modal-stat"><div class="modal-stat-icon">💰</div><div class="modal-stat-value">$1,050</div><div class="modal-stat-label">Price</div></div>
+      </div>
+      <div class="modal-desc-label">About This Course</div>
+      <p class="modal-desc">Drive change without relying on formal authority through authentic leadership and clear communication. Learn influence strategies, stakeholder management techniques, and persuasion skills that help you achieve results by building coalitions and inspiring others to action.</p>
+      <a href="https://pmctraining.com/training/leading-with-influence/" target="_blank" class="modal-cta">Learn More & Register →</a>
+    </div>
+  </div>
+</div>
+
+      <div class="modal-desc-label">About This Course</div>
+      <p class="modal-desc">Whether you're presenting in a meeting, updating stakeholders on a project, or speaking to a larger audience, this dynamic workshop will help you communicate with clarity, confidence, and purpose. Open to all MTU employees, Own the Room is designed to elevate your presence and influence in any setting.
+Through hands-on practice and expert coaching, you'll learn how to structure compelling messages, use storytelling to make ideas memorable, and apply vocal and physical techniques that enhance your delivery. You'll also gain tools to manage nerves, engage your audience, and speak with authority, even in informal or small-group conversations.</p>
+      <a href="https://mtu-totara.knowhow.de/course/view.php?id=5449" target="_blank" class="modal-cta">Learn More & Register →</a>
+    </div>
+  </div>
+</div>
 </body>
 </html>
